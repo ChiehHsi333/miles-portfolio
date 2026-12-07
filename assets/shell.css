@@ -1,0 +1,250 @@
+/* =========================================================
+   SINGLE-PAGE SHELL — fixed header, in-place view switching
+   Loaded after case.css. The three case studies live in one
+   document; the shell owns the header, the routing and the
+   reading progress.
+   ========================================================= */
+
+/* the header is a single row again */
+html { scroll-padding-top: 84px; }
+
+/* Same rule as in case.css, kept here as well: a stale cached case.css would
+   otherwise leave the header scrolling away (the body must not be a scroll
+   container, or sticky binds to the body instead of the viewport). */
+body { overflow-x: clip; }
+
+.shell {
+  position: sticky; top: 0; z-index: 70;
+}
+.shell .nav {
+  position: static; border-bottom: 0;
+}
+.shell .nav-in { justify-content: flex-start; }
+.shell .nav-links { margin-left: auto; }
+.shell a:focus-visible,
+.shell button:focus-visible {
+  outline: 2px solid var(--accent-display); outline-offset: 3px; border-radius: 2px;
+}
+
+/* ---------- selected work dropdown ---------- */
+/* the menu follows the project palette instead of a fixed white panel */
+.shell .nav-drop-menu {
+  background: var(--paper);
+  left: auto; right: -10px;
+  min-width: 246px;
+  transform: translateY(6px);
+}
+.shell .nav-drop:hover .nav-drop-menu,
+.shell .nav-drop:focus-within .nav-drop-menu,
+.shell .nav-drop.open .nav-drop-menu { transform: translateY(0); }
+.shell .nav-drop-menu a:hover { background: var(--accent-tint); }
+/* the trigger reads as the current place while a project is open */
+.shell .nav-drop.is-current .nav-drop-btn { color: var(--ink); }
+.shell .nav-drop.is-current .nav-drop-btn::after { right: 0; }
+
+/* ---------- views ---------- */
+.view[hidden] { display: none; }
+.view-main { display: block; }
+
+/* ---------- next project plate ---------- */
+.next-band { border-top: 1px solid var(--line); background: var(--bg); }
+.next-in {
+  display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+  padding: 42px 0 48px;
+}
+.next-kicker {
+  font-size: 11px; font-weight: 600; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--muted);
+}
+.next-link {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--plex); font-weight: 700;
+  font-size: clamp(21px, 2.8vw, 36px); letter-spacing: -.02em; color: var(--ink);
+  transition: color .2s;
+}
+.next-link svg { flex: 0 0 auto; transition: transform .3s var(--ease); }
+.next-link:hover { color: var(--accent-deep); }
+.next-link:hover svg { transform: translateX(6px); }
+.next-meta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+
+/* ---------- language switch ---------- */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px; border: 1px solid var(--line); border-radius: 999px;
+  flex: 0 0 auto; order: 3; margin-left: 18px;
+}
+.shell .nav-links { order: 2; margin-left: auto; }
+.lang-switch button {
+  min-width: 30px; min-height: 26px; padding: 2px 7px;
+  border-radius: 999px; font-family: var(--plex);
+  font-size: 10.5px; font-weight: 600; line-height: 1;
+  letter-spacing: .02em; color: var(--muted);
+  transition: color .18s, background-color .18s;
+}
+.lang-switch button:hover { color: var(--ink); background: var(--accent-tint); }
+.lang-switch button[aria-pressed="true"] {
+  color: var(--paper); background: var(--ink);
+}
+.lang-switch button:focus-visible { outline-offset: 2px; }
+/* homepage only — case pages keep their own project palette */
+body:not([data-project]) .lang-switch button:hover {
+  color: var(--brand-green); background: var(--brand-green-tint);
+}
+body:not([data-project]) .lang-switch button[aria-pressed="true"] {
+  color: var(--paper); background: var(--brand-green);
+}
+body:not([data-project]) .lang-switch button[aria-pressed="true"]:hover {
+  background: var(--brand-green-deep);
+}
+html[lang^="zh"] .lang-switch button {
+  font-family: var(--zh); letter-spacing: 0;
+}
+
+/* ---------- Chinese typography ---------- */
+html[lang^="zh"] {
+  --zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --zh-tw: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+html[lang="zh-TW"] { --zh: var(--zh-tw); }
+html[lang^="zh"] body {
+  font-family: var(--zh);
+  line-height: 1.7;
+  letter-spacing: .015em;
+  text-spacing-trim: space-all;
+}
+html[lang^="zh"] h1,
+html[lang^="zh"] h2,
+html[lang^="zh"] h3,
+html[lang^="zh"] h4,
+html[lang^="zh"] h5,
+html[lang^="zh"] .brand b,
+html[lang^="zh"] .case-lede,
+html[lang^="zh"] .about-lead,
+html[lang^="zh"] .panel-body h3,
+html[lang^="zh"] .next-link,
+html[lang^="zh"] .contact-mail,
+html[lang^="zh"] .ia-node b,
+html[lang^="zh"] .layer strong,
+html[lang^="zh"] .stats .v,
+html[lang^="zh"] .score .v {
+  font-family: var(--zh);
+  letter-spacing: -.015em;
+}
+html[lang^="zh"] h1,
+html[lang^="zh"] h2 { line-height: 1.28; text-wrap: balance; }
+html[lang^="zh"] h3,
+html[lang^="zh"] h4 { line-height: 1.45; text-wrap: balance; }
+@media (min-width: 1001px) {
+  html[lang^="zh"] .section-inner {
+    grid-template-columns: 286px minmax(0, 1fr);
+    gap: 48px;
+  }
+  html[lang^="zh"] .sec-title {
+    font-size: clamp(27px, 2.5vw, 34px);
+    line-height: 1.3;
+  }
+}
+html[lang^="zh"] p,
+html[lang^="zh"] li,
+html[lang^="zh"] dd,
+html[lang^="zh"] figcaption,
+html[lang^="zh"] blockquote { line-height: 1.75; }
+html[lang^="zh"] .eyebrow,
+html[lang^="zh"] .sec-no,
+html[lang^="zh"] .ch-kicker,
+html[lang^="zh"] .next-kicker,
+html[lang^="zh"] .meta-table dt,
+html[lang^="zh"] .row__k,
+html[lang^="zh"] .fhead,
+html[lang^="zh"] .panel-stats,
+html[lang^="zh"] .hero-tags span,
+html[lang^="zh"] .case-tags,
+html[lang^="zh"] .silver-tags span,
+html[lang^="zh"] .verdict,
+html[lang^="zh"] .about-skills h3,
+html[lang^="zh"] .about-now h3 {
+  letter-spacing: .025em;
+  text-transform: none;
+}
+html[lang^="zh"] .case-wordmark {
+  font-family: var(--display);
+  letter-spacing: 0;
+}
+html[lang^="zh"] .view--starry .case-wordmark,
+html[lang^="zh"] .view--silver .case-wordmark {
+  font-family: var(--zh);
+  font-weight: 700;
+  font-size: clamp(34px, 5.6vw, 78px);
+  line-height: 1.16;
+  max-width: 12ch;
+}
+html[lang^="zh"] .case-head--product .case-lede,
+html[lang^="zh"] .view--silver .case-head--product .case-lede {
+  max-width: 34em;
+  line-height: 1.55;
+}
+html[lang^="zh"] .case-lede { max-width: 30em; }
+html[lang^="zh"] .case-outcome { line-height: 1.7; }
+html[lang^="zh"] .home-hero h1 {
+  max-width: 15em;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+}
+@media (min-width: 1001px) {
+  html[lang^="zh"] .home-hero h1 { max-width: 12.8em; }
+}
+html[lang^="zh"] .home-hero h1 em { font-style: normal; }
+html[lang^="zh"] .home-lede,
+html[lang^="zh"] .about-p,
+html[lang^="zh"] .sec-deck,
+html[lang^="zh"] .blk-head p { max-width: 44em; }
+html[lang^="zh"] .panel-body p { line-height: 1.65; }
+html[lang^="zh"] .panel-stats { line-height: 1.55; }
+html[lang^="zh"] .about-now li { grid-template-columns: 210px minmax(0, 1fr); }
+html[lang^="zh"] .next-meta { line-height: 1.6; }
+html[lang^="zh"] .stp-facts > div:not(:first-child) { padding-left: 22px; }
+
+/* Text generated by component pseudo-elements. */
+html[lang="zh-CN"] .silver-map::before { content: "系统支持  低 → 高"; }
+html[lang="zh-CN"] .silver-map::after { content: "日常自然度  低 → 高"; }
+html[lang="zh-TW"] .silver-map::before { content: "系統支持  低 → 高"; }
+html[lang="zh-TW"] .silver-map::after { content: "日常自然度  低 → 高"; }
+html[lang^="zh"] .silver-map::before,
+html[lang^="zh"] .silver-map::after {
+  letter-spacing: .025em;
+  text-transform: none;
+}
+
+/* ---------- narrow viewports ---------- */
+@media (max-width: 1100px) {
+  .shell .nav-in { gap: 16px; }
+  .shell .nav-links { gap: 15px; }
+  .shell .nav-links a,
+  .shell .nav-drop-btn { font-size: 12px; }
+  .lang-switch button { min-width: 28px; padding-inline: 6px; }
+}
+@media (max-width: 1000px) {
+  /* case.css hides .nav-links below 1000px — the merged site keeps them */
+  .shell .nav-links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+  .shell .nav-in { height: auto; min-height: 58px; padding-block: 10px; gap: 14px; }
+  .brand span { display: none; }
+  .lang-switch { margin-left: 2px; }
+}
+@media (max-width: 700px) {
+  .shell .nav-in { flex-wrap: wrap; gap: 8px 14px; padding-block: 9px; }
+  .shell .brand { order: 1; }
+  .shell .lang-switch { order: 2; margin-left: auto; }
+  .shell .nav-links {
+    order: 3; width: 100%; margin-left: 0;
+    justify-content: flex-start; gap: 16px;
+  }
+  .shell .nav-links a,
+  .shell .nav-drop-btn { font-size: 12px; }
+  .shell .nav-drop-menu { right: auto; left: -12px; }
+  .next-meta { margin-left: 0; width: 100%; }
+  html[lang^="zh"] .about-now li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (max-width: 420px) {
+  .shell .nav-links { gap: 13px; }
+  .lang-switch button { min-width: 27px; min-height: 25px; padding-inline: 6px; }
+}

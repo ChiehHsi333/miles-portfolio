@@ -1,0 +1,208 @@
+/* Cigarette pack.zip — project-scoped styles, loaded only by the cigarette view.
+   Namespaced under .view--cigarette so it cannot leak into the other projects. */
+
+/* Preserve source proportions: width/height attributes reserve space without cropping. */
+.view--cigarette figure.shot img,
+.view--cigarette .gallery img,
+.view--cigarette .note .note-gallery img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+.view--cigarette .gallery { align-items: start; }
+
+/* Two high-explanatory-value figures, not a dashboard. */
+.cigp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cigp-stats > div:nth-child(2) { border-right: 0; }
+.cigp-stats .v { font-size: clamp(30px, 4.4vw, 58px); }
+
+.cigp-context {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: start;
+}
+.cigp-context h3,
+.cigp-copy h3 {
+  font-size: clamp(21px, 2.2vw, 28px);
+  line-height: 1.18;
+  margin-bottom: 16px;
+}
+.cigp-context p,
+.cigp-copy p {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--body);
+  max-width: 68ch;
+}
+.cigp-copy { max-width: 78ch; }
+
+.cigp-experiment > * + * { margin-top: 26px; }
+.cigp-natural-gallery { align-items: start; }
+
+/* Qualitative findings have equal visual weight and no magnitude encoding. */
+.cigp-findings { border-top: 1px solid var(--ink); }
+.cigp-findings li {
+  display: grid;
+  grid-template-columns: 44px 130px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cigp-findings .k {
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--accent-deep);
+}
+.cigp-findings h4 { font-size: 15px; }
+.cigp-findings p { font-size: 13px; line-height: 1.58; color: var(--muted); }
+.cigp-caveat {
+  margin-top: 16px;
+  padding-left: 18px;
+  border-left: 2px solid var(--accent-display);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 76ch;
+}
+.cigp-caveat b { color: var(--ink); }
+
+/* Closed loop: component and action share one node. */
+.cigp-loop {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.cigp-loop li { padding: 24px 24px 28px; border-left: 1px solid var(--line); }
+.cigp-loop li:first-child { padding-left: 0; border-left: 0; }
+.cigp-loop li:last-child { padding-right: 0; }
+.cigp-loop .n {
+  display: block;
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--accent-deep);
+  margin-bottom: 18px;
+}
+.cigp-loop h3 { font-size: 17px; line-height: 1.25; margin-bottom: 10px; }
+.cigp-loop p { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+
+.cigp-layers { border-top: 2px solid var(--ink); }
+.cigp-layer {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cigp-layer h4 { font-size: 14px; }
+.cigp-layer p { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+/* V1 / V2 comparison: equal columns, explicit resolved and open items. */
+.cigp-versions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
+}
+.cigp-versions article { border-top: 2px solid var(--ink); padding-top: 22px; }
+.cigp-versions article > h3 { font-size: 23px; margin: 26px 0 12px; }
+.cigp-versions article > p { font-size: 13.5px; line-height: 1.65; color: var(--body); }
+.cigp-limits { margin-top: 22px; border-top: 1px solid var(--line); }
+.cigp-limits > div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cigp-limits dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cigp-limits dd { font-size: 12.5px; line-height: 1.58; color: var(--muted); }
+
+.cigp-final { max-width: 880px; margin-inline: auto; }
+.cigp-final .caption { max-width: 72ch; }
+
+.cigp-support {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 48px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 48px;
+}
+.cigp-support h3 {
+  font-size: clamp(23px, 2.8vw, 34px);
+  line-height: 1.15;
+  margin: 14px 0 16px;
+}
+.cigp-support p:not(.eyebrow) { font-size: 13.5px; line-height: 1.68; color: var(--muted); }
+
+/* Appendix raw observations: responsive table without horizontal scrolling. */
+.cigp-raw { border-top: 1px solid var(--ink); }
+.cigp-raw-head,
+.cigp-raw-row {
+  display: grid;
+  grid-template-columns: 160px 110px minmax(0, 1fr);
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.cigp-raw-head {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cigp-raw-row b { font-size: 13px; color: var(--ink); }
+.cigp-raw-row span { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.view--cigarette code { font-size: 11px; overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .cigp-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cigp-loop li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cigp-loop li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+@media (min-width: 561px) and (max-width: 1000px) {
+  /* Keep the complete 4:3 product photograph inside the tablet first screen. */
+  .view--cigarette .head-media figure { max-width: 520px; }
+}
+
+@media (max-width: 760px) {
+  .cigp-context,
+  .cigp-versions,
+  .cigp-support { grid-template-columns: 1fr; gap: 30px; }
+  .cigp-support { padding-top: 32px; }
+  .cigp-layer { grid-template-columns: 100px minmax(0, 1fr); gap: 18px; }
+  .cigp-findings li { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 12px; }
+  .cigp-findings p { grid-column: 2; }
+}
+
+@media (max-width: 560px) {
+  .cigp-stats { grid-template-columns: 1fr; }
+  .cigp-stats > div { border-right: 0; }
+  .cigp-loop { grid-template-columns: 1fr; }
+  .cigp-loop li,
+  .cigp-loop li:first-child,
+  .cigp-loop li:last-child,
+  .cigp-loop li:nth-child(3) {
+    padding: 20px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .cigp-loop li:first-child { border-top: 0; }
+  .cigp-loop .n { margin-bottom: 8px; }
+  .cigp-layer { grid-template-columns: 1fr; gap: 8px; }
+  .cigp-raw-head { display: none; }
+  .cigp-raw-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  .cigp-raw-row span:last-child { grid-column: 1 / -1; }
+}
