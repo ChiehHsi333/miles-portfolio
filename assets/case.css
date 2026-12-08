@@ -26,6 +26,7 @@
   --accent-deep:    #0a0a0a;
   --accent-tint:    rgba(10, 10, 10, .06);
   --accent-line:    rgba(10, 10, 10, .30);
+  --on-accent:      #ffffff;
   --nav-bg:         rgba(255, 255, 255, .88);
 
   /* homepage brand green — small highlights only */
@@ -220,7 +221,32 @@ body[data-project="starry"] .cover .eyebrow { text-shadow: 0 1px 12px rgba(0,0,0
 .plate-head h4 { font-size: 17px; letter-spacing: -.01em; }
 .plate-head p { font-size: 13.5px; color: var(--muted); max-width: 68ch; margin-top: 8px; }
 @media (max-width: 1000px) { .plate-head { grid-template-columns: 1fr; gap: 10px; } }
-.case-links { display: flex; gap: 22px; margin-top: 26px; }
+.case-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* Case actions read as buttons, not footnotes: the primary call to action is
+   filled with the project's identity colour, the secondary is outlined. */
+.case-links .link {
+  display: inline-flex; align-items: center;
+  font-size: 13px; font-weight: 600; letter-spacing: .005em;
+  padding: 11px 19px; border-radius: 100px;
+  border: 1px solid var(--accent-line); color: var(--accent-deep);
+  background: transparent;
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+.case-links .link:hover {
+  background: var(--accent-tint); border-color: var(--accent);
+  color: var(--accent-deep); transform: translateY(-1px);
+}
+.case-links .link--accent {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent);
+}
+.case-links .link--accent:hover {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent); filter: brightness(1.06);
+}
+.case-links .link:focus-visible {
+  outline: 2px solid var(--accent-display); outline-offset: 3px;
+}
 .meta-table { display: grid; gap: 12px; }
 .meta-table div {
   display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
@@ -637,6 +663,7 @@ body[data-project="asynk"] {
   --accent: #7C66E4; --accent-display: #7C66E4; --accent-label: #685BA7;
   --accent-deep: #685BA7;
   --accent-tint: rgba(124,102,228,.10); --accent-line: rgba(124,102,228,.38);
+  --on-accent: #ffffff;
   --nav-bg: rgba(255, 255, 255, .88);
 }
 
@@ -648,6 +675,7 @@ body[data-project="cigarette"] {
   --accent: #4ADE80; --accent-display: #4ADE80; --accent-label: #4ADE80;
   --accent-deep: #86EFAC;
   --accent-tint: rgba(74,222,128,.16); --accent-line: rgba(74,222,128,.55);
+  --on-accent: #08210F;
   --nav-bg: rgba(13, 13, 13, .86);
 }
 
@@ -659,6 +687,7 @@ body[data-project="starry"] {
   --accent: #FF5E00; --accent-display: #C2410C; --accent-label: #9A3412;
   --accent-deep: #9A3412;
   --accent-tint: rgba(255,94,0,.16); --accent-line: rgba(154,52,18,.50);
+  --on-accent: #1B0C00;
   --nav-bg: rgba(255, 255, 255, .88);
 }
 
@@ -671,6 +700,7 @@ body[data-project="silver"] {
   --accent: #B4530A; --accent-display: #A34A08; --accent-label: #8A3F08;
   --accent-deep: #8A3F08;
   --accent-tint: rgba(180,83,10,.10); --accent-line: rgba(138,63,8,.42);
+  --on-accent: #FFF7EF;
   --nav-bg: rgba(247, 245, 241, .88);
 }
 
@@ -682,6 +712,7 @@ body[data-project="emevibe"] {
   --accent: #3F7D58; --accent-display: #35694B; --accent-label: #2C5A40;
   --accent-deep: #244C36;
   --accent-tint: rgba(63,125,88,.10); --accent-line: rgba(44,90,64,.42);
+  --on-accent: #FFFFFF;
   --nav-bg: rgba(245, 246, 244, .88);
 }
 
