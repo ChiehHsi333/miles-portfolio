@@ -1,18 +1,17 @@
 /* Cigarette pack.zip — project-scoped styles, loaded only by the cigarette view.
    Namespaced under .view--cigarette so it cannot leak into the other projects. */
 
-/* The cover is a designed system plate, not a photograph: show the whole
-   board at its own aspect ratio instead of cropping it behind the header. */
-.view--cigarette .cover--compact { display: block; min-height: 0; }
-.view--cigarette .cover-bg {
-  position: relative; inset: auto;
-  width: 100%; aspect-ratio: 2094 / 1125;
-  background-size: 100% 100%;
-  filter: none;
-  -webkit-mask-image: none; mask-image: none;
+/* The head visual is a wide system board rather than a square prototype photo,
+   so the media column gets more room and the board keeps its own ratio. */
+.view--cigarette .case-head--product .case-head-top {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 4vw, 56px);
 }
-.view--cigarette .cover-bg::after { content: none; }
-.view--cigarette .cover-in { padding: 16px 0 20px; }
+@media (max-width: 1000px) {
+  .view--cigarette .case-head--product .case-head-top {
+    grid-template-columns: 1fr; gap: 0;
+  }
+}
 
 /* Preserve source proportions: width/height attributes reserve space without cropping. */
 .view--cigarette figure.shot img,

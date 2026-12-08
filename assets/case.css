@@ -692,7 +692,7 @@ body[data-project="emevibe"] {
    /assets/assets/... and every cover silently 404-ed. Paths below are
    relative to this file's folder, so they work over http and file:// alike. */
 body[data-project="asynk"] .cover { --cover-image: url('asynk/hero-bg-1.webp'); }
-body[data-project="cigarette"] .cover { --cover-image: url('cig/cig-cover.webp'); }
+body[data-project="cigarette"] .cover { --cover-image: url('cig/cig-785-306.webp'); }
 body[data-project="starry"] .cover { --cover-image: url('starry/starry-hero-bg.webp'); }
 body[data-project="silver"] .cover { --cover-image: url('silver/silver-cover.webp'); }
 body[data-project="emevibe"] .cover { --cover-image: url('emevibe/emevibe-cover.webp'); }
