@@ -222,7 +222,7 @@
     var file = lang === 'zh-CN' ? 'assets/i18n-zh-cn.js' : 'assets/i18n-zh-tw.js';
     var promise = new Promise(function (resolve, reject) {
       var script = document.createElement('script');
-      script.src = file + '?v=20261208-2';
+      script.src = file + '?v=20261208-3';
       script.async = true;
       script.onload = function () {
         var globalName = lang === 'zh-CN'
